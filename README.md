@@ -102,8 +102,10 @@ ollama run llama3.2:3b --verbose
 
 | Date | Model | Hardware | Load time | Prompt tokens/s | Eval tokens/s | Total time | Notes |
 |---|---|---|---|---|---|---|---|
-| 2026-11-26 | llama3.2:3b | RTX 5070 Ti | | | | | First run, `ollama ps` shows 100% GPU |
+| 2026-11-26 | llama3.2:3b | RTX 5070 Ti | not measured (cold start pending) | 94.13 | 173.22 | 977.6 ms | Capital of the Moon prompt, 111 tokens generated, model already loaded |
+| 2026-11-26 | llama3.2:3b | RTX 5070 Ti | not measured (cold start pending) | 156.27 | 163.81 | 3.75 s | Nginx vs. Caddy prompt, 575 tokens generated, model already loaded |
 
 ## Log
 
 - 2026-11-26: Phase 0 complete on Windows. Docker Desktop needed Virtual Machine Platform enabled (DISM worked after the PowerShell cmdlet failed). Docker `hello-world` ran and was cleaned up.
+- 2026-11-26: Ran llama3.2:3b with `--verbose` on RTX 5070 Ti (driver 621.01, CUDA 13.5). Eval throughput was about 164 to 173 tokens/s across two prompts. Cold-start load time still needs measuring with `ollama stop` followed by `nvidia-smi` and `ollama ps` during the first response.
